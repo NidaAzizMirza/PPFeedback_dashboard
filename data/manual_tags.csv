@@ -264,3 +264,4 @@ respondent_id,tags,user_type,sentiment,note,tagged_by,tagged_at,algo_groups,algo
 119255188297,Document check,,,,,"24 Nov 2026, 13:44",,positive,,add,
 119261064636,Document check|Too generic|Suggestions,,,,,"30 Nov 2026, 22:37","Location plans, addresses and mapping|Document upload and handling",negative,,add,
 119260972673,Payment acknowledgement,,negative,,,"30 Nov 2026, 22:39","Guidance, clarity & jargon|Challenges and Workarounds",positive,,add,
+119260972199,Required documents|Validation mismatch with LPA,,negative,,,"30 Nov 2026, 22:41",,positive,,add,
