@@ -58,6 +58,8 @@ ALWAYS_TOPICS = {
     DOCUMENT_GROUP:               ("Document uploading", DOCUMENT_KEYWORDS),
     COMPETITOR_GROUP:             ("Competitor mention", COMPETITOR_NAMES),
     LOCATION_GROUP:               ("LPI tool", LOCATION_KEYWORDS),
+    "Fees, charges and quotes":   ("Fees too high", [
+        "expensive", "expensiive", "expensve", "expesive", "expencive", "overpriced",  ]),
 }
 
 # ── New feature topics: only for responses AFTER 25 Aug 2026 ────────────────
