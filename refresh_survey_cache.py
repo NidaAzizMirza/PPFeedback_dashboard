@@ -29,7 +29,7 @@ import pandas as pd
 
 import pipeline_config as cfg
 import survey_monkey_fetch as smf
-
+from pii_redaction import redact_comments, load_ner
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s — %(levelname)s — %(message)s",
@@ -39,7 +39,7 @@ log = logging.getLogger(__name__)
 # UTC timestamp captured at process start, saved as this run's checkpoint
 # only if the run succeeds.
 FETCH_CHECKPOINT_TS = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")
-
+COMMENT_COL = "..."   # real comment column name, see below
 
 def normalize_id_series(s):
     """
@@ -89,6 +89,25 @@ def main():
 
     new_df[cfg.COL_RESPONDENT_ID] = normalize_id_series(new_df[cfg.COL_RESPONDENT_ID])
 
+    new_df[cfg.COL_RESPONDENT_ID] = normalize_id_series(new_df[cfg.COL_RESPONDENT_ID])
+
+    # ── paste the redaction block here ──
+    nlp = load_ner()
+    if nlp is None:
+        log.error("spaCy model missing - refusing to save unredacted comments")
+        sys.exit(1)
+
+    redacted = redact_comments(
+        new_df, text_col=COMMENT_COL, out_col=COMMENT_COL,
+        nlp=nlp, exclude_labels={"APP_REF"},
+    )
+    log.info("Comments with PII removed: %d of %d",
+             (redacted["pii_count"] > 0).sum(), len(redacted))
+    new_df = redacted.drop(columns=["pii_count", "pii_types"])
+    # ────────────────────────────────────
+
+    existing = load_cache()
+
     existing = load_cache()
     if not existing.empty:
         existing[cfg.COL_RESPONDENT_ID] = normalize_id_series(existing[cfg.COL_RESPONDENT_ID])
@@ -106,6 +125,7 @@ def main():
         f"Cache updated: {len(combined)} total responses cached "
         f"({len(new_df)} new/updated this run)."
     )
+
 
 
 if __name__ == "__main__":
