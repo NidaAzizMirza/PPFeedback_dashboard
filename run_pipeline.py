@@ -639,14 +639,13 @@ USER_TYPE_KEYWORDS = {
     "beginner_or_one_time": [
         "first time", "first-time", "new user", "never used",
         "never used this before", "novice", "beginner", "not a professional",
-        "not an expert", "layman", "lay person", "one-time", "one off", "laymans", "non-professional", "non professional", "lay people", "lay", "residential user", "normal person", "normal people"
+        "not an expert", "layman", "lay person", "one-time", "one off", "laymans", "non-professional", "non professional", "lay people", "lay", "residential user", "normal person", "normal people",  "infrequent", "rarely use", "don't use this often"
     ],
-    "frequent": [
-        "frequently", "regularly", "every time i apply", "use this a lot",
-        "many applications","regular"
-    ],
-    "infrequent": [
-        "infrequent", "rarely use", "don't use this often",
+    "professional_regular": [
+        "as a professional", "in my professional capacity", "professional",
+        "on behalf of clients regularly", "not a builder", "regular",
+        "regular user",    "frequently", "regularly", "every time i apply", "use this a lot",
+        "many applications"
     ],
     "occasional": [
         "occasional", "now and then", "every so often",
@@ -678,10 +677,7 @@ USER_TYPE_KEYWORDS = {
     "non_owner": [
         "not the homeowner", "on behalf of the owner", "as a tenant",
     ],
-    "professional_regular": [
-        "as a professional", "in my professional capacity", "professional",
-        "on behalf of clients regularly",  "layperson", "lay person", "not a professional", "not a builder","regular", "regular user"
-    ],
+
     "non_tech": [
         "not very techy", "not good with computers",
         "technology isn't my strength", "isn't very techy",
@@ -698,7 +694,7 @@ USER_TYPE_KEYWORDS = {
         "accessibility needs", "accessibility need",
     ],
     "older_user": [
-        "as an older person", "at my age", "i am elderly", "im elderly", "i am older", "im older", "not under 40"
+        "as an older person", "at my age", "i am elderly", "im elderly", "i am older", "im older", "not under 40", "older persons"
     ],
 }
 
