@@ -29,7 +29,8 @@ import pandas as pd
 
 import pipeline_config as cfg
 import survey_monkey_fetch as smf
-from pii_redaction import redact_comments, load_ner
+from pii_redaction import redact_comments, audit_summary
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s — %(levelname)s — %(message)s",
@@ -51,6 +52,18 @@ def normalize_id_series(s):
     """
     return s.astype(str).str.replace(r'\.0$', '', regex=True)
 
+def redact_new(df: pd.DataFrame) -> pd.DataFrame:
+    """Redact personal data in the comment column of newly fetched responses."""
+    col = cfg.COL_FEEDBACK
+    mask = df[col].notna() if col in df.columns else None
+    if mask is None or not mask.any():
+        return df
+    out = redact_comments(df.loc[mask], text_col=col, out_col=col)
+    df = df.copy()
+    df.loc[mask, col] = out[col].to_numpy()
+    log.info("PII redaction: %d of %d comments changed\n%s",
+             int((out["pii_count"] > 0).sum()), len(out), audit_summary(out).to_string())
+    return df
 
 def load_cache() -> pd.DataFrame:
     if os.path.exists(cfg.SURVEY_CACHE_FILE):
@@ -88,8 +101,7 @@ def main():
         sys.exit(0)
 
     new_df[cfg.COL_RESPONDENT_ID] = normalize_id_series(new_df[cfg.COL_RESPONDENT_ID])
-
-    new_df[cfg.COL_RESPONDENT_ID] = normalize_id_series(new_df[cfg.COL_RESPONDENT_ID])
+    new_df = redact_new(new_df)
 
     # ── paste the redaction block here ──
     nlp = load_ner()

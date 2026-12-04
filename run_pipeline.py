@@ -694,7 +694,7 @@ USER_TYPE_KEYWORDS = {
         "accessibility needs", "accessibility need",
     ],
     "older_user": [
-        "as an older person", "at my age", "i am elderly", "im elderly", "i am older", "im older", "not under 40", "older persons"
+        "as an older person", "at my age", "i am elderly", "im elderly", "i am older", "im older", "not under 40", "older persons", "older generation"
     ],
 }
 
